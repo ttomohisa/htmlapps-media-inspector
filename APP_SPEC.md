@@ -145,7 +145,8 @@ FFmpeg WASM Builder dependency: 1.2.0 / `media-inspector` profile
 
 ## Header consistency (v1.0.1)
 
-- Display the canonical three-part app version as `vX.Y.Z`.
+- The header shows the app name. The desktop footer shows the version from `app.config.json`, MIT License, and a link to the Media Inspector repository.
+- Help includes a collapsed About this app section with the version, UTC build timestamp, full MIT license, and FFmpeg WebAssembly license and source information.
 - Show `完全ローカル処理` in Japanese and `Fully local processing` in English; preserve the more detailed privacy explanations.
 - The language button shows the target language: `EN` in Japanese UI and `JA` in English UI. Its accessible name and title describe that target in the current UI language.
 - Keep Help accessible names and titles localized, without resetting work when switching languages.
@@ -176,4 +177,4 @@ At the existing 600px smartphone navigation breakpoint, hide only the informatio
 
 - Replace the local-processing lock with a decorative shield, preserving the existing Japanese/English privacy text.
 
-- Keep the complete current header version visible at 320px, 360px and 390px; only the app title may truncate, never the version or header controls.
+- Keep the header controls visible at 320px, 360px and 390px. The version remains available in Help at those widths.

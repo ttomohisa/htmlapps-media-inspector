@@ -7,31 +7,14 @@ const { pathToFileURL } = require('node:url');
 const { chromium } = require('playwright');
 
 
-async function assertHeaderVersionFits(page, width, height, label) {
-  const expected = 'v' + JSON.parse(fs.readFileSync(path.resolve('app.config.json'), 'utf8')).version;
-  const version = page.locator('.app-header .version-badge, .app-header .version');
-  assert.equal(await version.count(), 1, label + ': one header version');
-  assert.equal((await version.textContent()).trim(), expected, label + ': current version');
-  assert.equal(await version.isVisible(), true, label + ': header version visible');
-  const box = await version.evaluate(el => {
-    const range = document.createRange(); range.selectNodeContents(el); const r = range.getBoundingClientRect();
-    let left = 0, right = innerWidth, top = 0, bottom = innerHeight;
-    for (let p = el; p; p = p.parentElement) {
-      const style = getComputedStyle(p), b = p.getBoundingClientRect();
-      if (/hidden|clip|auto|scroll/.test(style.overflowX)) { left = Math.max(left, b.left); right = Math.min(right, b.right); }
-      if (/hidden|clip|auto|scroll/.test(style.overflowY)) { top = Math.max(top, b.top); bottom = Math.min(bottom, b.bottom); }
-    }
-    const actions = document.querySelector('.header-actions').getBoundingClientRect();
-    return { x:r.left, y:r.top, right:r.right, bottom:r.bottom, width:r.width, height:r.height, left, clipRight:right, top, clipBottom:bottom,
-      overlapsActions: r.left < actions.right && r.right > actions.left && r.top < actions.bottom && r.bottom > actions.top };
-  });
-  assert.ok(box.width > 0 && box.height > 0 && box.x >= box.left - .5 && box.right <= box.clipRight + .5 && box.y >= box.top - .5 && box.bottom <= box.clipBottom + .5 && !box.overlapsActions, label + ': full version glyphs fit viewport/ancestor clips without action overlap ' + JSON.stringify(box));
-}
+const config = JSON.parse(fs.readFileSync('app.config.json', 'utf8'));
+const manifest = JSON.parse(fs.readFileSync('dist/dependency-manifest.json', 'utf8').replace(/^\uFEFF/, ''));
+const license = fs.readFileSync('LICENSE', 'utf8').replace(/\r\n/g, '\n').trimEnd();
 
 async function main() {
   const results = path.resolve(__dirname, '..', 'test-results', 'mobile-help');
   fs.mkdirSync(results, { recursive: true });
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({channel: process.env.PLAYWRIGHT_CHANNEL});
   try {
     for (const file of ['dist/index.html', 'dist/index.self-extract.html', 'media-inspector.html']) {
       for (const language of ['ja', 'en']) {
@@ -47,7 +30,9 @@ async function main() {
             await page.goto(pathToFileURL(path.resolve(__dirname, '..', file)).href);
             await page.locator('#helpButton').waitFor();
             if (await page.locator('html').getAttribute('lang') !== language) await page.locator('#languageButton').click();
-            await assertHeaderVersionFits(page, width, height, label);
+            assert.equal(await page.locator('.brand h1').textContent(), 'Media Inspector', label);
+            assert.equal(await page.locator('#footerVersion').textContent(), 'v' + config.version, label);
+            assert.equal(await page.locator('footer a').getAttribute('href'), 'https://github.com/ttomohisa/htmlapps-media-inspector', label);
             if(file==='dist/index.html'&&[1360,320,360,390].includes(width))await page.screenshot({path:path.join(results,`main-${language}-${width}.png`)});
             assert.equal(await page.locator('[data-i18n="localOnly"]').textContent(), language === 'en' ? 'Fully local processing' : '完全ローカル処理', label);
             assert.equal(await page.locator('.privacy-chip svg[aria-hidden="true"]').count(), 1, label + ': decorative shield');
@@ -77,6 +62,25 @@ async function main() {
             if (file === 'dist/index.html' && [1360, 320].includes(width)) {
               await page.screenshot({ path: path.join(results, `help-${language}-${width}.png`) });
             }
+            const about = body.locator('.build-details');
+            const aboutToggle = about.locator(':scope > summary');
+            assert.equal(await aboutToggle.innerText(), language === 'en' ? 'About this app' : 'アプリ情報');
+            assert.equal(await about.evaluate(el => el.open), false);
+            await aboutToggle.press('Enter');
+            assert.equal(await page.locator('#buildVersion').innerText(), config.version);
+            assert.equal(await page.locator('#builtAt').innerText(), manifest.generatedAtUtc.slice(0, 16).replace('T', ' ') + ' UTC');
+            await about.locator('.license-details summary').first().press('Enter');
+            assert.equal(await page.locator('#appLicenseText').innerText(), license);
+            await about.locator('.license-details summary').last().press('Enter');
+            assert.match(await about.locator('.license-details').last().innerText(), /FFmpeg WebAssembly.*LGPL-2\.1-or-later/s);
+            assert.ok(await body.evaluate(el => el.scrollWidth <= el.clientWidth + 1), label + ': expanded license width');
+            if (file === 'dist/index.html' && [1360, 320].includes(width)) {
+              await aboutToggle.scrollIntoViewIfNeeded();
+              await page.screenshot({ path: path.join(results, `about-${language}-${width}.png`) });
+            }
+            await about.locator('.license-details summary').last().press('Enter');
+            await about.locator('.license-details summary').first().press('Enter');
+            await aboutToggle.press('Enter');
             const dialogBox = await page.locator('#helpDialog').boundingBox();
             assert.ok(dialogBox.y > 1, label + ': top coordinate is genuine backdrop');
             const beforeScroll = await page.evaluate(() => scrollY);

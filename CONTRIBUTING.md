@@ -21,7 +21,7 @@
 
 ### Releasing
 
-1. Increase the stable `major.minor.patch` version in `app.config.json`. Update the initial version badge in `src/index.template.html`, the current version in `APP_SPEC.md` and the matching `## X.Y.Z` entry in `CHANGELOG.md`.
+1. Increase the stable `major.minor.patch` version in `app.config.json`. Update the current version in `APP_SPEC.md` and the matching `## X.Y.Z` entry in `CHANGELOG.md`. The footer and About this app read the configured version.
 2. Review the **Validate standalone HTML** check on the PR. For a version increase it builds and tests both HTML files and uploads the four intended downloads in the `release-downloads` Actions artifact.
 3. Merge into `main`. Once the same checks pass on the merged commit, the workflow stages a draft, verifies the uploaded bytes, tags that commit and publishes the release. Merges with an unchanged version do not issue another release.
 

@@ -297,10 +297,12 @@ $manifest = [ordered]@{
 Write-Step "Generating standalone HTML"
 $template = [System.IO.File]::ReadAllText($TemplatePath, [System.Text.Encoding]::UTF8)
 $assetBundleJson = ConvertTo-SafeJson $assetBundle 50
+$licenseText = [System.IO.File]::ReadAllText((Join-Path $Root "LICENSE")).TrimEnd()
 $replacements = [ordered]@{
   "__APP_CONFIG_JSON__" = ConvertTo-SafeJson $appConfig 20
   "__BUILD_MANIFEST_JSON__" = ConvertTo-SafeJson $manifest 40
   "__EMBEDDED_ASSET_BUNDLE_JSON__" = $assetBundleJson
+  "__APP_LICENSE_HTML__" = [System.Net.WebUtility]::HtmlEncode($licenseText)
 }
 foreach ($entry in $replacements.GetEnumerator()) {
   $count = ([regex]::Matches($template, [regex]::Escape($entry.Key))).Count
