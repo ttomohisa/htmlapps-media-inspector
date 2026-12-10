@@ -129,7 +129,7 @@ Do not claim a browser, device, build, or network test was performed unless it w
 
 ## Project-specific invariants
 
-- The release version comes from `app.config.json`. Keep the static header and `APP_SPEC.md` synchronized with that version.
+- The release version comes from `app.config.json` and is used by About this app and the footer. Keep the current version in `APP_SPEC.md` synchronized.
 - Pin FFmpeg WASM Builder Media Inspector profile v1.2.0 unless deliberately upgrading.
 - Selected media input must use WORKERFS; do not introduce `File.arrayBuffer()` for the full input.
 - Media Doctor must remain advisory and must not promise browser playback compatibility.

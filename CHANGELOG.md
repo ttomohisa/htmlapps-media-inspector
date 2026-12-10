@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Move the version out of the header. Add a collapsible About this app section in Help and show the version, MIT license label and repository link in the desktop footer.
+
 ## 1.1.0
 
 - Simplify file intake to one picker, an optional local WAV sample and a list of formats that support saving a copy with metadata removed. Align the header, workspace and footer throughout the flow. Open results on format and quality, with separate tabs for tracks, privacy and details. Mobile shortcuts open the corresponding report panel.
