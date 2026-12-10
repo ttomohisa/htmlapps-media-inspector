@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Move the version out of the header. Add a collapsible About this app section in Help and show the version, MIT license label and repository link in the desktop footer.
+- Shorten Help to the main steps and precautions in Japanese and English.
 
 ## 1.1.0
 
