@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Place the version and app license in the desktop footer. Make version details, source and the license available offline in Help on phones and desktops.
+- Add a version-only copy action with a manual fallback when clipboard access is denied.
+- Embed the license texts and notices from the pinned FFmpeg distribution alongside the existing source information.
+
 - Move the version out of the header. Add a collapsible About this app section in Help and show the version, MIT license label and repository link in the desktop footer.
 - Shorten Help to the main steps and precautions in Japanese and English.
 

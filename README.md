@@ -289,3 +289,7 @@ Help and confirmation dialogs support short and zoomed screens: scroll inside th
 Inspection stays cancellable through the device playback check. Metadata removal and its verification also have a Cancel button. Processing errors stay visible; Analyze again or select a locally saved file to retry. The original is never overwritten.
 
 Cleaning uses the detected container, correcting a mismatched extension on the saved copy. All output names have bounded Unicode-safe stems. Very complex metadata, malformed container boundaries, more than 100,000 boxes/chunks, over 64 MiB of MP4 zero-fill edits, or operations exceeding 90 seconds stop without a download. These conservative limits can also reject unusual valid media; they do not guarantee a fixed memory ceiling for every file. Ambiguous Matroska/WebM files rely on the device probe rather than a guessed WebM MIME.
+
+## Version and licensing
+
+In Help, open **About this app** for the version, UTC build time, full app license and source address. This works even in a saved HTML file with no connection. **Copy version info** copies only public build details. Input and filenames stay out of the clipboard. Review the separate credits and licenses for bundled software or assets.

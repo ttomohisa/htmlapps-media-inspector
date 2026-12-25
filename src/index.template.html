@@ -236,6 +236,42 @@
     @media (max-width: 680px), (pointer: coarse) {
       [data-bk-actions] { column-gap: 8px; }
     }
+
+    /* Browser Kitty • application information, offline in this file */
+    [data-bk-footer],[data-bk-about]{--bk-rule:var(--line,#d8e0dc);--bk-accent:var(--accent,#096652);--bk-sub:var(--muted,#52635f)}
+    html[lang^="en"] [data-bk-ja],html:not([lang^="en"]) [data-bk-en]{display:none!important}
+    [data-bk-footer]{display:block;margin:24px auto 0;padding-top:0;color:var(--bk-sub);background:transparent;border:0;font-size:12px;font-weight:400;line-height:1.55;text-align:left}
+    [data-bk-footer] .footer-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:auto;padding:8px 0 16px;border-top:1px solid var(--bk-rule)}
+    [data-bk-footer] .footer-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+    [data-bk-footer] a.footer-link{display:inline-flex;align-items:center;gap:8px;min-height:36px;color:inherit;font-weight:500;text-decoration:none}
+    [data-bk-footer] .footer-link svg{width:16px;height:16px}
+    [data-bk-footer] a:hover,[data-bk-about] a:hover{text-decoration:underline}
+    [data-bk-panel="help"] [data-bk-about]{display:block;min-width:0;max-width:100%;margin:24px 0 0;padding:0;border:0;border-block:1px solid var(--bk-rule);border-radius:0;background:transparent;overflow-wrap:anywhere;text-align:left;line-height:1.6;font-size:14px}
+    [data-bk-about] summary,[data-bk-about] button[data-bk-copy]{min-height:44px;padding:8px 0;box-sizing:border-box;color:var(--bk-accent);cursor:pointer;font-size:13px;font-weight:600;line-height:1.6}
+    [data-bk-about]>summary{display:flex;align-items:center;gap:8px;min-height:48px;font-size:14px;list-style:none}
+    [data-bk-about]>summary::-webkit-details-marker{display:none}
+    [data-bk-about]>summary .about-icon{flex:none;width:20px;height:20px}
+    [data-bk-about]>summary .about-chevron{flex:none;width:18px;height:18px;margin-left:auto}
+    [data-bk-about][open]>summary .about-chevron{transform:rotate(180deg)}
+    [data-bk-about] details{padding:0;margin:0;border:0;border-top:1px solid var(--bk-rule);border-radius:0;background:transparent}
+    [data-bk-about] .bk-rights details{margin-left:8px}
+    [data-bk-about] .about-list{margin:0;padding:0}
+    [data-bk-about] .about-row{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:0 8px;padding:8px 0;border:0;border-top:1px solid var(--bk-rule)}
+    [data-bk-about] .about-row dt{font-size:12px;color:var(--bk-sub);font-weight:400}
+    [data-bk-about] .about-row dd{min-width:0;margin:0 0 0 auto;text-align:right;font-weight:500;font-size:13px;font-variant-numeric:tabular-nums}
+    [data-bk-about] .bk-credit,[data-bk-about] .bk-source{font-size:12px;line-height:1.65;color:var(--bk-sub);margin:8px 0;overflow-wrap:anywhere}
+    [data-bk-about] .bk-source a{display:block;color:var(--bk-accent);text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere;word-break:break-word}
+    [data-bk-about] pre,[data-bk-about] pre.license-text{display:block;max-width:100%;max-height:none;margin:0 0 16px;padding:0;overflow:visible;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;font:inherit;font-size:13px;line-height:1.65;color:inherit;background:transparent;text-align:left}
+    [data-bk-about] .bk-actions{padding:0 0 8px}
+    [data-bk-about] button[data-bk-copy]{display:inline-flex;align-items:center;gap:8px;margin:0;background:none;box-shadow:none;border:0;text-align:left;width:auto}
+    [data-bk-about] [role=status]{display:block;color:var(--bk-sub);font-size:13px}
+    [data-bk-about] [data-bk-select]{box-sizing:border-box;width:100%;font-size:14px;line-height:1.5;resize:vertical;padding:8px}
+    [data-bk-about] [hidden],[data-bk-footer] [hidden]{display:none!important}
+    [data-bk-about] :focus-visible,[data-bk-footer] a:focus-visible{outline:2px solid var(--bk-accent);outline-offset:-2px}
+    @media(max-width:820px){[data-bk-footer]{display:none!important}}
+    [data-bk-panel="help"] .dialog-body,[data-bk-panel="help"] .help-body{flex:1 1 auto;min-height:0;overscroll-behavior:contain}
+    [data-bk-panel="help"] [data-bk-about] pre{tab-size:2}
+    @media(max-width:820px){.local-badge,.local-processing-badge,.app-overview .privacy-chip,#localBadge,[data-i18n=localBadge]{display:none!important}}
   </style>
 </head>
 <body>
@@ -344,7 +380,7 @@
   <button class="app-mobile-bottom-item" id="mobileAudio" type="button" disabled data-mobile-key="audio" data-mobile-target="audioSection"><svg viewBox="0 0 24 24" fill="none"><path d="M9 18V6l10-2v12" stroke="currentColor" stroke-width="1.8"/><circle cx="6" cy="18" r="3" stroke="currentColor" stroke-width="1.8"/><circle cx="16" cy="16" r="3" stroke="currentColor" stroke-width="1.8"/></svg><span data-i18n="navAudio">音声</span></button>
   <button class="app-mobile-bottom-item is-clean-action" id="mobileClean" type="button" disabled><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 5 6v5c0 4.8 2.8 8 7 10 4.2-2 7-5.2 7-10V6l-7-3Z" stroke="currentColor" stroke-width="1.8"/><path d="M9 12h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-i18n="navClean">削除保存</span></button>
 </nav>
-<footer><div class="footer-inner"><div class="footer-meta"><span id="footerVersion">—</span><span aria-hidden="true">·</span><span>MIT License</span></div><a class="footer-link" href="https://github.com/ttomohisa/htmlapps-media-inspector" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.6 9.6 0 0 1 12 6.82a9.6 9.6 0 0 1 2.5.34c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>GitHub</a></div></footer>
+<footer data-bk-footer><div class="footer-inner"><div class="footer-meta"><span id="footerVersion">—</span><span aria-hidden="true">·</span><span><span data-bk-ja>アプリ本体</span><span data-bk-en>App license</span> MIT License</span></div><a class="footer-link" href="https://github.com/ttomohisa/htmlapps-media-inspector" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.6 9.6 0 0 1 12 6.82a9.6 9.6 0 0 1 2.5.34c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>GitHub</a></div></footer>
 <video id="videoProbe" class="media-probe" muted playsinline preload="metadata"></video><audio id="audioProbe" class="media-probe" muted preload="metadata"></audio>
 <dialog id="helpDialog" data-bk-panel="help"><div class="dialog-head"><h2 data-i18n="helpTitle">使い方と注意事項</h2><button class="dialog-close" id="helpClose" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12"/><path d="M18 6 6 18"/></svg></button></div><div class="dialog-body">
 <!-- APP:HELP:BEGIN -->
@@ -361,7 +397,7 @@
   <li data-i18n="helpLimit1">大きいファイルや壊れたファイルは処理できないことがあります。再生診断は目安です。</li>
 </ul>
 <!-- APP:HELP:END -->
-<details class="build-details">
+<details data-bk-about class="build-details">
           <summary>
             <svg class="about-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".8" fill="currentColor" stroke="none"/></svg>
             <span data-i18n="buildInfo">アプリ情報</span>
@@ -369,10 +405,10 @@
           </summary>
           <dl class="about-list">
             <div class="about-row"><dt data-i18n="appVersion">バージョン</dt><dd id="buildVersion">—</dd></div>
-            <div class="about-row"><dt data-i18n="appLicense">ライセンス</dt><dd>MIT License</dd></div>
+            <div class="about-row"><dt data-i18n="appLicense">本体ライセンス</dt><dd>MIT License</dd></div>
             <div class="about-row"><dt data-i18n="builtAt">生成日時</dt><dd id="builtAt">—</dd></div>
           </dl>
-          <details class="license-details">
+          <details data-bk-license class="license-details">
             <summary data-i18n="licenseTextTitle">ライセンス全文</summary>
             <pre class="license-text" id="appLicenseText">__APP_LICENSE_HTML__</pre>
           </details>
@@ -384,7 +420,23 @@
             </dl>
             <p class="license-text"><a href="https://github.com/ttomohisa/htmlapps-media-inspector/blob/main/THIRD_PARTY_NOTICES.md" target="_blank" rel="noopener noreferrer" data-i18n="thirdPartyNotices">ライセンスと対応ソースの詳細</a></p>
           </details>
+        <div data-bk-info data-name="<!--BK:NAME-->" data-version="<!--BK:VERSION-->" data-built="<!--BK:TIME-->" data-revision="<!--BK:REV-->" data-variant="<!--BK:VARIANT-->">
+          <p class="bk-credit"><!--BK:CREDIT--></p>
+          <div class="bk-source"><span data-bk-ja>ソースコード</span><span data-bk-en>Source code</span><!--BK:SOURCELINK--></div>
+          <div class="bk-actions">
+            <button type="button" data-bk-copy>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></svg>
+              <span data-bk-ja>バージョン情報をコピー</span><span data-bk-en>Copy version info</span>
+            </button>
+            <span role="status" aria-live="polite"></span>
+            <textarea data-bk-select hidden readonly rows="4" aria-label="Version info"></textarea>
+          </div>
+        </div>
+        <details class="bk-rights" data-bk-notices>
+          <summary><span data-bk-ja>同梱ソフトウェアの原文と帰属表示</span><span data-bk-en>Bundled licenses and credits</span></summary>
+          <!--BK:NOTICES-->
         </details>
+      </details>
 </div></dialog>
 <dialog class="confirm-dialog" id="appConfirmDialog"><div class="dialog-head"><h2 id="appConfirmTitle"></h2><button class="dialog-close" id="appConfirmClose" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12"/><path d="M18 6 6 18"/></svg></button></div><div class="confirm-body"><p id="appConfirmMessage"></p></div><div class="confirm-actions"><button class="btn" id="appConfirmCancel" type="button" data-i18n="cancel">キャンセル</button><button class="btn primary" id="appConfirmOk" type="button" data-i18n="continue">続ける</button></div></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -414,7 +466,7 @@ const I18N={
   tabPrivacy:"メタデータ削除",
   tabDetails:"詳細・出力",
   noTracks:"ストリームは検出されませんでした。",
-  buildInfo:'アプリ情報', appVersion:'バージョン', appLicense:'ライセンス', builtAt:'生成日時', licenseTextTitle:'ライセンス全文', thirdPartyTitle:'使用ライブラリ・ライセンス', thirdPartyNotices:'ライセンスと対応ソースの詳細',
+  buildInfo:'アプリ情報', appVersion:'バージョン', appLicense:'本体ライセンス', builtAt:'生成日時', licenseTextTitle:'ライセンス全文', thirdPartyTitle:'使用ライブラリ・ライセンス', thirdPartyNotices:'ライセンスと対応ソースの詳細',
   fileReadFailed:'ファイルを読み取れませんでした。端末に保存してから選び直してください。',emptyFile:'空のファイルです。端末に保存したファイルを選び直してください。',reportLimit:'メタデータが安全に表示できる上限を超えています。',processingLimit:'安全のため処理時間の上限で中断しました。元ファイルは変更されていません。',issueMatroskaFamilyTitle:'Matroska / WebM形式です',issueMatroskaFamilyBody:'解析情報だけではMKVとWebMを区別できません。端末テストの結果を確認してください。',cleanerCancelled:'削除をキャンセルしました。元ファイルは変更されていません。',cleanerLimit:'メタデータが安全に処理できる上限を超えています。元ファイルは変更されていません。',cleanerMismatch:'拡張子と検出形式が一致しません。検出形式に合う拡張子で保存します。',brandSub:'動画・音声の中身を端末内で確認',intro:'ファイルを選ぶだけで、コンテナ・コーデック・FPS・ビットレート・HDR・音声・字幕・メタデータを解析します。対応形式は個人情報メタデータを削除したコピーとして保存できます。',localOnly:'完全ローカル処理',selectFile:'メディアを選ぶ',selectFileSub:'動画・音声を選ぶと自動で解析します。',dropSub:'または、ここにファイルをドロップ',fileSize:'サイズ',browserType:'MIMEタイプ',reanalyze:'再解析',anotherFile:'別のファイル',analyzing:'解析しています…',cancel:'キャンセル',continue:'続ける',cancelled:'解析をキャンセルしました',analysisFailed:'解析できませんでした',doctorSub:'ブラウザ再生で気になりそうな点をまとめます。',coverArt:'カバー画像',doctorNotApplicable:'再生診断の対象外です',doctorNoMedia:'再生する映像・音声トラックがありません。検出したストリームは下の一覧で確認できます。',stereo:'ステレオ',mono:'モノラル',privacyDate:'日付',privacyLocation:'位置情報',privacyDevice:'端末・ソフトウェア',privacyAuthor:'作者・権利情報',privacyContent:'タイトル・説明など',privacyGroupCount:'{label} {n}件',removedGroups:'削除を確認した候補：{groups}',doctorGood:'大きな注意点は見つかりませんでした',doctorGoodText:'この端末では一般的な再生条件に見えます。ただし再生を保証する判定ではありません。',doctorWarn:'再生時に確認したい点があります',doctorWarnText:'コーデックやコンテナに、ブラウザによって差が出やすい要素があります。',doctorError:'この端末では再生しにくい可能性があります',doctorErrorText:'ネイティブ再生プローブでエラーを検出しました。下の項目を確認してください。',browserProbe:'端末テスト',canPlay:'canPlayType',canProbably:'おそらく再生可',canMaybe:'再生できる可能性',canNo:'対応判定なし',canUnknown:'判定不可',nativePlayable:'読み込み可能',nativeMetadata:'メタデータのみ',nativeError:'読み込みエラー',nativeTimeout:'判定タイムアウト',nativeSkipped:'対象外',overview:'形式と品質',overviewSub:'検出した形式と主なトラックの仕様。',container:'コンテナ',duration:'長さ',totalBitrate:'総ビットレート',streams:'ストリーム',video:'Video',videoSub:'映像ストリームのコーデック・画質・色・HDR情報。',audio:'Audio',audioSub:'音声ストリームのコーデック・サンプルレート・チャンネル。',otherStreams:'字幕・その他',otherStreamsSub:'字幕、添付画像、データなどのストリーム。',details:'詳細',detailsSub:'メタデータ、チャプター、解析JSON、エンジン情報。',metadata:'メタデータ',chapters:'チャプター',rawJson:'解析JSON',copyJson:'JSONをコピー',saveJson:'JSONを保存',saveSummary:'技術情報の要約を保存',technicalSummary:'技術情報の要約',detectedFormat:'検出された形式',summarySaved:'技術情報の要約を保存しました',summaryFailed:'技術情報の要約を保存できませんでした。もう一度お試しください。',summaryNote:'コンテナとストリームの技術情報だけをテキストで保存します。共有前に保存ファイル名も確認してください。',summarySubtitle:'字幕',summaryData:'データ',summaryAttachment:'添付',copied:'JSONをコピーしました',copyFailed:'JSONをコピーできませんでした。「JSONを保存」をお試しください。',saved:'JSONを保存しました',engineInfo:'解析エンジン',noMetadata:'メタデータはありません',noChapters:'チャプターはありません',noVideo:'映像ストリームはありません',noAudio:'音声ストリームはありません',noOther:'字幕・その他のストリームはありません',codec:'コーデック',profile:'プロファイル',level:'レベル',bitrate:'ビットレート',resolution:'解像度',frameRate:'フレームレート',pixelFormat:'ピクセル形式',color:'色空間',hdr:'HDR',rotation:'回転',aspectRatio:'ピクセル比',fieldOrder:'走査方式',sampleRate:'サンプルレート',channels:'チャンネル',channelLayout:'チャンネル配置',sampleFormat:'サンプル形式',streamDuration:'ストリーム長',codecTag:'Codec tag',streamIndex:'Stream #',streamMetadata:'ストリームメタデータ',moreDetails:'さらに詳しく',textSubtitle:'テキスト字幕',bitmapSubtitle:'画像字幕',type:'種別',formatMetadata:'ファイル全体',streamMetadataGroup:'ストリーム別',reportedLayout:'元の配置表現',inferred:'推定',reported:'記録値',estimated:'サイズと長さから推定',navFile:'ファイル',navDoctor:'診断',navVideo:'映像',navAudio:'音声',navDetails:'詳細',navClean:'削除保存',helpTitle:'使い方と注意事項',helpHowTitle:'使い方',help1:'「ファイルを開く」と解析が始まります。WAVサンプルでも試せます。',help2:'「概要」で形式や解像度を、「トラック」で映像・音声の内訳を確認できます。JSONは「詳細・出力」から保存できます。',help3:'「メタデータ削除」で削除候補を確認し、コピーを保存します。元のファイルは変わりません。',helpPrivacy:'ファイルの処理は端末内で完結します。途中でキャンセルできます。',helpLimitTitle:'注意事項',helpLimit1:'大きいファイルや壊れたファイルは処理できないことがあります。再生診断は目安です。',confirmReplaceTitle:'別のファイルを解析しますか？',confirmReplaceMessage:'現在の解析結果は画面から消えます。保存したいJSONや技術情報の要約がある場合は先に保存してください。',cleanerTitle:'メタデータを削除',cleanerSub:'個人情報を新しいコピーから取り除きます。',cleanerReady:'削除して保存できます',cleanerReadyText:'撮影日時・位置情報・一般的な端末/ソフト情報タグ・タイトル・作者・コメントなどを削除します。回転、HDR、色空間、コーデックなど再生に必要な技術情報は保持します。',cleanerUnsupported:'この形式は削除保存に未対応です',cleanerUnsupportedText:'解析はできます。削除保存は現在 MP4 / MOV / M4V / M4A / MP3 / FLAC / WAV に対応しています。',cleanMetadata:'メタデータを削除して保存',cleanerSupported:'削除保存対応',cleanerUnsupportedShort:'削除保存未対応',cleanerDetected:'個人情報候補 {n}件',cleanerMetadataCount:'表示メタデータ {n}件',cleanerNoCandidates:'表示上の個人情報候補なし',cleanerNoReencode:'再エンコードなし',cleanerFilenameLabel:'保存ファイル名',cleanerFilenameHelp:'拡張子は自動で付きます。必要なら名前だけ変更できます。',cleanerActionNote:'元ファイルは変更しません・再エンコードなし',cleanerNote:'ファイル名自体に日時・氏名などが含まれる場合は、保存前に名前を変更できます。',cleanerTelemetryWarning:'チャプター、codec bitstream、Data / telemetry streamの中身は保持します。そこに埋め込まれた名前・GPS・端末情報等は残る場合があります。',cleanerConfirmTitle:'メタデータを削除して保存しますか？',cleanerConfirmMessage:'映像・音声は再エンコードせず、新しいファイルとして保存します。元ファイルは変更しません。回転・HDR・色空間などの技術情報は保持します。',cleanerConfirm:'削除して保存',cleanerWorking:'メタデータを削除しています…',cleanerVerifying:'削除後のファイルを再検査しています…',cleanerVerified:'再検査完了：Inspector上では個人情報メタデータ候補は見つかりませんでした。',cleanerSavedVerified:'メタデータを削除して保存しました',cleanerNothing:'削除対象のメタデータは見つかりませんでした',cleanerFailed:'メタデータを削除できませんでした',cleanerResidualTitle:'一部のメタデータが残っています',cleanerResidualMessage:'削除後の再検査で個人情報候補が {n} 件残りました。このまま保存しますか？',cleanerVerifyFailedTitle:'削除後の再検査に失敗しました',cleanerVerifyFailedMessage:'メタデータ削除処理は完了しましたが、削除後ファイルを再検査できませんでした。このまま保存しますか？',saveAnyway:'このまま保存',cleanerSavedUnverified:'削除したファイルを保存しました（再検査未完了）',cleanerRemoved:'削除項目 {n}件',helpCleaner:'削除後も、チャプターや映像・音声データに埋め込まれた個人情報は残ることがあります。',unknown:'不明',issueNativeErrorTitle:'ブラウザのネイティブ再生でエラー',issueNativeErrorBody:'この端末のvideo/audio要素では読み込みエラーになりました。コーデックやコンテナが未対応の可能性があります。',issueCanPlayTitle:'ブラウザが対応を明示していません',issueCanPlayBody:'推定したMIME/codecに対してcanPlayType()が空を返しました。実際の再生可否は端末依存です。',issueHevcTitle:'HEVC / H.265動画です',issueHevcBody:'HEVCはブラウザ・OS・端末によって対応差が大きく、再生できない環境があります。',issueProresTitle:'ProRes動画です',issueProresBody:'ProResはWebブラウザでの一般的な配信形式ではなく、ネイティブ再生できない環境があります。',issueAudioTitle:'音声コーデックの対応差があります',issueAudioBody:'AC-3 / E-AC-3 / DTS / TrueHDなどはブラウザやOSによって対応状況が異なります。',issueHdrTitle:'HDR情報があります',issueHdrBody:'HDR表示はブラウザだけでなく、OS・ディスプレイ・GPUのHDR対応にも左右されます。',issueChromaTitle:'高ビット深度・色差形式の可能性',issueChromaBody:'10/12bitや4:2:2/4:4:4は、一般的な8bit 4:2:0よりハードウェア再生の対応範囲が狭いことがあります。',issueMkvTitle:'Matroska / MKVコンテナです',issueMkvBody:'MKVはコーデックが対応していても、ブラウザのコンテナ対応で再生できない場合があります。',issueRotationTitle:'回転メタデータがあります',issueRotationBody:'映像自体の縦横と表示向きが異なるファイルです。アプリによって回転情報の扱いが異なる場合があります。'},
  en:{
   qualityBitDepth:"Bit depth", hdrUnknown:"Unknown", moreFileFacts:"File details", startTime:"Start time", programs:"Programs",
@@ -433,7 +485,7 @@ const I18N={
   tabPrivacy:"Remove metadata",
   tabDetails:"Details",
   noTracks:"No streams were detected.",
-  buildInfo:'About this app', appVersion:'Version', appLicense:'License', builtAt:'Built at', licenseTextTitle:'Full license text', thirdPartyTitle:'Third-party library & license', thirdPartyNotices:'License and corresponding source details',
+  buildInfo:'About this app', appVersion:'Version', appLicense:'App license', builtAt:'Built at', licenseTextTitle:'Full license text', thirdPartyTitle:'Third-party library & license', thirdPartyNotices:'License and corresponding source details',
   fileReadFailed:'The file could not be read. Save it on your device and select it again.',emptyFile:'This file is empty. Choose a file saved on your device.',reportLimit:'Metadata exceeds the safe display limit.',processingLimit:'Processing stopped at the safety time limit. The original file is unchanged.',issueMatroskaFamilyTitle:'Matroska / WebM container family',issueMatroskaFamilyBody:'The report cannot distinguish MKV from WebM. Check the device probe result.',cleanerCancelled:'Cleaning cancelled. The original file is unchanged.',cleanerLimit:'Metadata exceeds the safe processing limit. The original file is unchanged.',cleanerMismatch:'The extension does not match the detected format. The saved copy will use a matching extension.',brandSub:'Inspect video and audio locally',intro:'Choose a file to inspect its container, codecs, frame rate, bitrate, HDR, audio, subtitles, and metadata. Supported formats can also be saved as a new copy with personal metadata removed.',localOnly:'Fully local processing',selectFile:'Choose media',selectFileSub:'Analysis starts automatically after you choose video or audio.',dropSub:'or drop a file here',fileSize:'Size',browserType:'MIME type',reanalyze:'Analyze again',anotherFile:'Another file',analyzing:'Inspecting media…',cancel:'Cancel',continue:'Continue',cancelled:'Inspection cancelled',analysisFailed:'Could not inspect this file',doctorSub:'Highlights things that may matter for browser playback.',coverArt:'Cover art',doctorNotApplicable:'Playback check not applicable',doctorNoMedia:'This file has no playable audio or video tracks to check. See the detected streams below.',stereo:'Stereo',mono:'Mono',privacyDate:'Date',privacyLocation:'Location',privacyDevice:'Device or software',privacyAuthor:'Creator or rights',privacyContent:'Title or description',privacyGroupCount:'{label} ({n})',removedGroups:'Removed from the inspected fields: {groups}.',doctorGood:'No major playback concerns found',doctorGoodText:'This looks like a common playback combination on this device, but this is not a playback guarantee.',doctorWarn:'There are playback details to check',doctorWarnText:'The file contains codec or container features with browser-dependent support.',doctorError:'This file may be difficult to play here',doctorErrorText:'The local native playback probe reported an error. Review the details below.',browserProbe:'Device probe',canPlay:'canPlayType',canProbably:'Probably playable',canMaybe:'May be playable',canNo:'No support signal',canUnknown:'Unknown',nativePlayable:'Loaded',nativeMetadata:'Metadata only',nativeError:'Load error',nativeTimeout:'Timed out',nativeSkipped:'Not applicable',overview:'Format and quality',overviewSub:'File-level information.',container:'Container',duration:'Duration',totalBitrate:'Total bitrate',streams:'Streams',video:'Video',videoSub:'Codec, picture, color and HDR information.',audio:'Audio',audioSub:'Codec, sample rate and channel information.',otherStreams:'Subtitles & other',otherStreamsSub:'Subtitle, attached picture and data streams.',details:'Details',detailsSub:'Metadata, chapters, raw report and engine information.',metadata:'Metadata',chapters:'Chapters',rawJson:'Inspection JSON',copyJson:'Copy JSON',saveJson:'Save JSON',saveSummary:'Save technical summary',technicalSummary:'Technical summary',detectedFormat:'Detected format',summarySaved:'Technical summary saved',summaryFailed:'Could not save the technical summary. Please try again.',summaryNote:'Save container and stream facts as text. Check the download filename before sharing.',summarySubtitle:'Subtitle',summaryData:'Data',summaryAttachment:'Attachment',copied:'JSON copied',copyFailed:'Could not copy JSON. Try Save JSON.',saved:'JSON saved',engineInfo:'Inspection engine',noMetadata:'No metadata',noChapters:'No chapters',noVideo:'No video streams',noAudio:'No audio streams',noOther:'No subtitle or other streams',codec:'Codec',profile:'Profile',level:'Level',bitrate:'Bitrate',resolution:'Resolution',frameRate:'Frame rate',pixelFormat:'Pixel format',color:'Color',hdr:'HDR',rotation:'Rotation',aspectRatio:'Pixel aspect',fieldOrder:'Field order',sampleRate:'Sample rate',channels:'Channels',channelLayout:'Channel layout',sampleFormat:'Sample format',streamDuration:'Stream duration',codecTag:'Codec tag',streamIndex:'Stream #',streamMetadata:'Stream metadata',moreDetails:'More details',textSubtitle:'Text subtitle',bitmapSubtitle:'Bitmap subtitle',type:'Type',formatMetadata:'File metadata',streamMetadataGroup:'Per-stream metadata',reportedLayout:'Reported layout',inferred:'Inferred',reported:'Reported',estimated:'Estimated from size/duration',navFile:'File',navDoctor:'Doctor',navVideo:'Video',navAudio:'Audio',navDetails:'Details',navClean:'Clean & save',helpTitle:'How to use & notes',helpHowTitle:'How to use',help1:'Open a file to start inspection, or try the WAV sample.',help2:'Check the format and resolution in Overview, see video and audio streams in Tracks, or save the JSON from Details.',help3:'In Remove metadata, review the tags marked for removal and save a copy. The original stays intact.',helpPrivacy:'Files stay on your device. You can cancel processing at any time.',helpLimitTitle:'Notes',helpLimit1:'Large or damaged files may fail to process. Playback checks are a guide.',confirmReplaceTitle:'Inspect another file?',confirmReplaceMessage:'The current result will be removed from this screen. Save the JSON first if you need it.',cleanerTitle:'Remove metadata',cleanerSub:'Create a new copy without personal metadata.',cleanerReady:'Ready to remove metadata',cleanerReadyText:'Removes capture dates, location, common device/software metadata tags, title, author, comments and similar metadata while keeping playback-critical technical data such as rotation, HDR, color and codec information.',cleanerUnsupported:'Metadata saving is not supported for this format',cleanerUnsupportedText:'Inspection still works. Metadata removal currently supports MP4 / MOV / M4V / M4A / MP3 / FLAC / WAV.',cleanMetadata:'Remove metadata & save',cleanerSupported:'Cleaning supported',cleanerUnsupportedShort:'Cleaning unsupported',cleanerDetected:'{n} privacy candidate(s)',cleanerMetadataCount:'{n} displayed metadata item(s)',cleanerNoCandidates:'No displayed privacy candidates',cleanerNoReencode:'No re-encode',cleanerFilenameLabel:'Save as',cleanerFilenameHelp:'The extension is added automatically. Edit only the name if needed.',cleanerActionNote:'Original unchanged · no re-encode',cleanerNote:'If the filename itself contains a date, name, or other private detail, you can rename it before saving.',cleanerTelemetryWarning:'Chapter content, codec bitstreams, and data / telemetry stream payloads are preserved. Names, GPS, or device details embedded there may remain.',cleanerConfirmTitle:'Remove metadata and save?',cleanerConfirmMessage:'Video and audio are not re-encoded. A new copy is created and the original stays unchanged. Playback-critical data such as rotation, HDR and color information is kept.',cleanerConfirm:'Remove & save',cleanerWorking:'Removing metadata…',cleanerVerifying:'Re-inspecting the cleaned file…',cleanerVerified:'Verification complete: the Inspector found no personal metadata candidates.',cleanerSavedVerified:'Metadata removed and file saved',cleanerNothing:'No removable metadata was found',cleanerFailed:'Could not remove metadata',cleanerResidualTitle:'Some metadata may remain',cleanerResidualMessage:'The cleaned file still has {n} privacy metadata candidate(s). Save it anyway?',cleanerVerifyFailedTitle:'Could not verify the cleaned file',cleanerVerifyFailedMessage:'Metadata removal finished, but the cleaned file could not be re-inspected. Save it anyway?',saveAnyway:'Save anyway',cleanerSavedUnverified:'Cleaned file saved (verification incomplete)',cleanerRemoved:'{n} item(s) removed',helpCleaner:'Personal information embedded in chapters or media streams may remain after metadata removal.',unknown:'Unknown',issueNativeErrorTitle:'Native browser playback returned an error',issueNativeErrorBody:'This device video/audio element could not load the file. The container or codec may be unsupported.',issueCanPlayTitle:'Browser did not signal codec support',issueCanPlayBody:'canPlayType() returned an empty result for the estimated MIME/codec. Actual playback still depends on the device.',issueHevcTitle:'This is HEVC / H.265 video',issueHevcBody:'HEVC support varies significantly across browsers, operating systems and devices.',issueProresTitle:'This is ProRes video',issueProresBody:'ProRes is not a typical web delivery codec and may not play natively in many browsers.',issueAudioTitle:'Audio codec support varies',issueAudioBody:'AC-3, E-AC-3, DTS and TrueHD support depends on the browser and operating system.',issueHdrTitle:'HDR information is present',issueHdrBody:'HDR presentation also depends on the operating system, GPU and display.',issueChromaTitle:'High bit depth or chroma format detected',issueChromaBody:'10/12-bit or 4:2:2/4:4:4 content can have narrower hardware playback support than 8-bit 4:2:0.',issueMkvTitle:'This is a Matroska / MKV container',issueMkvBody:'Even with a supported codec, browser container support can prevent MKV playback.',issueRotationTitle:'Rotation metadata is present',issueRotationBody:'The encoded frame orientation differs from presentation orientation, and apps can handle this metadata differently.'}
 };
 const t=key=>I18N[state.language]?.[key]??I18N.ja[key]??key;
@@ -1032,6 +1084,64 @@ const aboutBuilder = BUILD_MANIFEST?.dependencies?.find(dep => dep.id === 'ffmpe
 if (aboutBuilder?.version) $('aboutBuilderVersion').textContent = `v${aboutBuilder.version}`;
 applyLanguage(defaultLanguage());
 </script>
+  <script data-bk-info-actions>
+    // Only public build metadata belongs on the clipboard.
+    (() => {
+      'use strict';
+      const panel = document.querySelector('[data-bk-panel="help"]');
+      const about = panel.querySelector('[data-bk-about]');
+      const info = about.querySelector('[data-bk-info]');
+      const copy = info.querySelector('[data-bk-copy]');
+      const status = info.querySelector('[role="status"]');
+      const selection = info.querySelector('[data-bk-select]');
+      let action = 0;
+      const japanese = () => document.documentElement.lang.startsWith('ja');
+      function clearFeedback() {
+        action++;
+        selection.hidden = true;
+        selection.value = '';
+        status.textContent = '';
+      }
+      function showBuildTime() {
+        const stamp = about.querySelector('#builtAt, #buildDate, #buildTime, #appBuildUtc, #buildMeta, [data-bk-time]');
+        if (stamp) stamp.textContent = info.dataset.built;
+      }
+      about.addEventListener('toggle', () => {
+        if (about.open) showBuildTime();
+        else clearFeedback();
+      });
+      about.querySelector('summary').addEventListener('click', showBuildTime);
+      function resetAbout() {
+        clearFeedback();
+        about.open = false;
+        about.querySelectorAll('details[open]').forEach(node => { node.open = false; });
+      }
+      panel.addEventListener('close', resetAbout);
+      if (panel.tagName === 'DIV') {
+        new MutationObserver(() => {
+          if (!panel.getClientRects().length) resetAbout();
+        }).observe(panel, {attributes:true, attributeFilter:['hidden','class','style','aria-hidden']});
+      }
+      copy.addEventListener('click', async () => {
+        clearFeedback();
+        const current = action;
+        const {name, version, built, variant, revision} = info.dataset;
+        const text = [name, 'v' + version, built, variant, revision].filter(Boolean).join(' / ');
+        try {
+          await navigator.clipboard.writeText(text);
+          if (action === current) status.textContent = japanese() ? 'コピーしました' : 'Copied';
+        } catch {
+          if (action !== current || !about.open) return;
+          status.textContent = japanese() ? '選択した文字を手動でコピーしてください。' : 'Copy the selected text manually.';
+          selection.setAttribute('aria-label', japanese() ? 'バージョン情報' : 'Version info');
+          selection.value = text;
+          selection.hidden = false;
+          selection.focus();
+          selection.select();
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
 
