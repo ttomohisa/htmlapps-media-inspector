@@ -297,3 +297,7 @@ In Help, open **About this app** for the version, UTC build time, full app licen
 ## v1.1.1
 
 Improve the contrast of inactive navigation labels on small screens.
+
+## v1.1.2
+
+Hidden media used for processing is skipped by screen readers.

@@ -190,3 +190,7 @@ At the existing 600px smartphone navigation breakpoint, hide only the informatio
 ## v1.1.1 — Interaction requirements
 
 Improve the contrast of inactive navigation labels on small screens.
+
+## v1.1.2 — Interaction requirements
+
+Hidden media used for processing is skipped by screen readers.
