@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.2 - 2026-12-27
+
+- Hidden media used for processing is skipped by screen readers.
+
 ## 1.1.1 - 2026-12-26
 
 - Improve the contrast of inactive navigation labels on small screens.
