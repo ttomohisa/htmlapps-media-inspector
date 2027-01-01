@@ -37,7 +37,7 @@ Cancel also applies while the embedded runtime is expanding. Cancel, source repl
 
 - Overview provides **Save technical summary** / **技術情報の要約を保存** only after the current successful inspection report has finished publishing. Reset, reanalysis, cancellation, failure and page exit cannot export an obsolete report; cancelling replacement keeps the existing result available.
 - Save a synchronous, local UTF-8 `text/plain;charset=utf-8` download with localized labels and one final newline. Use a sanitized source stem plus `-inspection-summary.txt`; remove path, control and direction-control characters, trim trailing dots/spaces, bound the stem to 180 UTF-8 bytes without splitting characters, and fall back to `media`.
-- Include container, detected format, size, duration, total bitrate, stream count, and every stream's index, type and codec. Video adds resolution, frame rate and HDR classification. Audio adds sample rate, channel count/layout and an inferred-layout qualifier when reported by the inspector.
+- Include container, detected format, size, duration, total bitrate, stream count, and every stream's index, type and codec. Video adds profile, resolution, frame rate, pixel format and HDR classification. Audio adds sample format or bit depth, sample rate, channel count/layout and an inferred-layout qualifier when reported by the inspector.
 - Qualify a known positive bitrate only for the runner's `container` or `estimated-from-size-duration` provenance. Do not infer a source for an unknown bitrate.
 - Preserve valid zero durations/counts/sizes. Missing, blank, non-finite, negative or invalid technical values remain `—`; do not coerce them to zero.
 - Exclude arbitrary metadata values, chapter titles, source filenames within the text, and Media Doctor playback claims. The download filename still derives from the original name; remind users to check it before sharing.
@@ -45,6 +45,10 @@ Cancel also applies while the embedded runtime is expanding. Cancel, source repl
 - Keep raw JSON, inspection/cleaning lifecycle, parser, WASM, WORKERFS and cleaner routing unchanged. Download errors show localized feedback and permit retry.
 
 ## Required information
+
+- Use reported values first. In Overview, Tracks and the technical summary, resolve missing video profile names from known H.264 or HEVC profile IDs. A profile alone does not establish the exact pixel format, color information or HDR status. Show the inspector's `sdr-or-unknown` classification as “SDR or unknown” in Overview and Tracks.
+- If the audio sample format is missing, show the same positive bit depth as Overview in Tracks and the technical summary. Prefer raw bits per sample over coded bits. For numeric audio tags such as `[1][0][0][0]`, show the reported hexadecimal tag when available.
+- Leave unavailable details unknown and keep the inspection JSON unchanged.
 
 ### Format
 - container name / long name
@@ -107,6 +111,8 @@ Media Doctor is advisory. It must not claim guaranteed compatibility. It combine
 - a native browser load test against a local Blob URL
 - explanatory rules for HEVC, ProRes, AC-3/E-AC-3/DTS/TrueHD, HDR, high bit depth/chroma, MKV, and rotation metadata
 
+Use the reported pixel format to flag high bit depth or 4:2:2 / 4:4:4. If it is missing, use the primary video's profile (for example H.264 High 10 or HEVC Main 10) as a compatibility hint. The 8-bit formats `nv12` and `yuv420p` alone do not trigger this warning.
+
 ## Privacy and runtime constraints
 
 - Runtime CSP includes `connect-src 'none'`.
@@ -136,11 +142,11 @@ Doctor / Video / Audio / Clean & save start disabled and become available after 
 
 ## Languages
 
-Japanese and English are included in the same HTML. Default is automatic based on browser language.
+Japanese and English are included in the same HTML. Default is automatic based on browser language. The accessible names of both dialog close buttons and the mobile navigation follow language changes.
 
 ## Version
 
-App: 1.1.1
+App: 1.1.2
 FFmpeg WASM Builder dependency: 1.2.0 / `media-inspector` profile
 
 ## Header consistency (v1.0.1)
@@ -154,6 +160,8 @@ FFmpeg WASM Builder dependency: 1.2.0 / `media-inspector` profile
 ## Dialog viewport behavior
 
 Help and confirmation dialogs remain within the current viewport at narrow widths and browser zoom. Their content scrolls without moving the header or background page. Close, Esc and backdrop dismissal preserve native modal focus restoration; normal page scrolling resumes after dismissal.
+
+The metadata removal confirmation shows the output filename on a separate line and allows it to wrap on narrow screens.
 
 
 ## Safety and result ownership (v1.0.5)

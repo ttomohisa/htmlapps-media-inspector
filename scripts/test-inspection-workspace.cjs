@@ -76,6 +76,7 @@ async function check(browser, artifact, width, locale) {
     assert.equal(report.format.duration, 3);
     assert.equal(report.streams[0].audio.sampleRate, 16000);
     assert.ok(report.format.metadata.date);
+    assert.match(await page.locator('#overviewGrid').innerText(), /16 bit/);
     const tabs = page.getByRole('tab');
     assert.equal(await tabs.count(), 4);
     assert.equal(await tabs.nth(2).innerText(), locale.startsWith('ja') ? 'メタデータ削除' : 'Remove metadata');
@@ -86,6 +87,7 @@ async function check(browser, artifact, width, locale) {
     await tabs.first().focus();
     await page.keyboard.press('ArrowRight');
     assert.equal(await page.locator('#audioSection').isVisible(), true);
+    assert.match(await page.locator('#audioList').innerText(), /16 bit/);
     assert.equal(await page.locator('#videoSection').isVisible(), false);
     await page.keyboard.press('End');
     assert.equal(await page.locator('#detailsSection').isVisible(), true);
@@ -100,6 +102,9 @@ async function check(browser, artifact, width, locale) {
       assert.equal(await page.locator('#mobileDoctor').getAttribute('aria-current'), null);
       await page.locator('#mobileClean').click();
       assert.equal(await page.locator('#appConfirmDialog').isVisible(), true);
+      const closeName = locale.startsWith('ja') ? 'Close' : '閉じる'; // Language was switched above.
+      assert.ok(await page.getByRole('button', {name:closeName, exact:true}).isVisible());
+      assert.match(await page.locator('#appConfirmMessage').innerText(), /\n\n(?:保存ファイル名|Save as): Signal_metadata-cleaned\.wav$/);
       await page.keyboard.press('Escape');
     }
     await tabs.nth(2).click();
@@ -116,6 +121,9 @@ async function check(browser, artifact, width, locale) {
     await page.waitForFunction(() => document.querySelector('#fileName').textContent.endsWith('.mp4') &&
       !document.querySelector('#resultArea').hidden);
     assert.match(await page.locator('#overviewGrid').innerText(), /1280\s*×\s*720/);
+    assert.equal(JSON.parse(await page.locator('#rawJson').textContent()).streams[0].codec.profileId, 100);
+    assert.match(await page.locator('#overviewGrid').innerText(), /\bHigh\b/);
+    assert.equal(await page.locator('#videoList .kv strong').filter({hasText:/^High$/}).count(), 1);
     if (width === 320) {
       const container = page.locator('.quick-metrics strong').first();
       assert.ok(await container.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
