@@ -57,6 +57,10 @@ for (const lang of ['ja','en']) {
     const help=h.get('helpButton');
     assert.equal(help.getAttribute('aria-label'),translations[lang].helpTitle);
     assert.equal(help.title,translations[lang].helpTitle);
+    for (const id of ['helpClose', 'appConfirmClose']) {
+      assert.equal(h.get(id).getAttribute('aria-label'), lang === 'ja' ? '閉じる' : 'Close');
+    }
+    assert.equal(h.get('mobileNav').getAttribute('aria-label'), lang === 'ja' ? 'モバイルナビゲーション' : 'Mobile navigation');
   });
 }
 test('repeated switching preserves existing document/report/point state', () => {

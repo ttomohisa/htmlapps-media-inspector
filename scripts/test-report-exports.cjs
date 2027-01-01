@@ -255,6 +255,101 @@ test('Overview exposes primary video and audio quality together without inspecti
   assert.doesNotMatch(facts, /90000|PRIVATE_/);
 });
 
+test('Missing profile and sample format use technical facts without changing the report', async () => {
+  const report = technicalFixture();
+  const [video, audio] = report.streams;
+  Object.assign(video.codec, {profile: null, profileId: 110});
+  video.video.pixelFormat = null;
+  video.video.hdr = {isHdr: false, classification: 'sdr-or-unknown'};
+  audio.codec = {name: 'pcm_s16le', tag: '[1][0][0][0]', tagHex: '0x00000001'};
+  Object.assign(audio.audio, {sampleFormat: null, bitsPerRawSample: 0, bitsPerCodedSample: 16});
+  const h = await inspected(report);
+  for (const language of ['en', 'ja']) {
+    h.app.applyLanguage(language);
+    const overview = h.get('overviewGrid').innerHTML;
+    assert.match(overview, />High 10</);
+    assert.match(overview, />16 bit</);
+    const hdr = language === 'en' ? 'SDR or unknown' : 'SDR または不明';
+    assert.ok(overview.includes(hdr));
+    assert.ok(h.get('videoList').innerHTML.includes(hdr));
+    assert.match(h.get('videoList').innerHTML, /(?:Profile|プロファイル)<\/span><strong>High 10</);
+    assert.match(h.get('audioList').innerHTML, /(?:Sample format|サンプル形式)<\/span><strong[^>]*>16 bit</);
+    assert.match(h.get('audioList').innerHTML, />0x00000001</);
+    assert.doesNotMatch(h.get('audioList').innerHTML, /\[1\]\[0\]/);
+    assert.match(h.get('doctorIssues').innerHTML, language === 'en' ? /high bit depth/i : /高ビット深度/);
+    assert.match(h.get('doctorIssues').innerHTML, /High 10/);
+    assert.match(h.get('doctorMark').className, /warn/);
+    const {text} = await downloadSummary(h);
+    assert.match(text, language === 'en' ? /Profile: High 10\n/ : /プロファイル: High 10\n/);
+    assert.match(text, language === 'en' ? /Sample format: 16 bit\n/ : /サンプル形式: 16 bit\n/);
+    assert.doesNotMatch(text, /yuv420p10|PRIVATE_/);
+  }
+  const expected = JSON.stringify(report, null, 2);
+  assert.equal(JSON.stringify(h.app.state.report, null, 2), expected);
+  assert.equal(h.get('rawJson').textContent, expected);
+  await h.app.copyJson();
+  assert.equal(h.clipboardWrites.at(-1), expected);
+  h.app.saveJson();
+  assert.equal(await h.downloads.at(-1).blob.text(), expected + '\n');
+});
+
+test('Video profile IDs are codec-specific and explicit names take precedence', async () => {
+  for (const [name, profileId, profile, expected, warn] of [
+    ['h264', 66, null, 'Baseline', false],
+    ['h264', 77, '', 'Main', false],
+    ['h264', 100, '  ', 'High', false],
+    ['h264', 100, 'High 10', 'High 10', true],
+    ['h264', 110, 'High', 'High', false],
+    ['h264', 578, null, 'Constrained Baseline', false],
+    ['h264', 2158, null, 'High 10 Intra', true],
+    ['h264', 122, null, 'High 4:2:2', true],
+    ['hevc', 1, null, 'Main', false],
+    ['hevc', 2, null, 'Main 10', true],
+    ['hevc', 110, null, '—', false],
+    ['h264', 999, null, '—', false],
+    ['vp9', 110, null, '—', false]
+  ]) {
+    const h = await inspected({streams: [{index: 0, type: 'video', codec: {name, profileId, profile}, video: {}}]});
+    const {text} = await downloadSummary(h);
+    assert.ok(text.includes('Profile: ' + expected + '\n'), text);
+    assert.equal(/high bit depth/i.test(h.get('doctorIssues').innerHTML), warn, name + ' ' + profileId);
+  }
+});
+
+test('Doctor recognizes pixel formats and handles 8-bit and cover streams without false warnings', async () => {
+  for (const [pixelFormat, warn] of [
+    ['yuv420p10le', true], ['yuv420p12be', true], ['p010', true], ['p010le', true],
+    ['yuv422p', true], ['yuv444p', true], ['yuva444p', true], ['yuyv422', true],
+    ['nv12', false], ['yuv410p', false], ['yuv420p', false], ['rgb444le', false], ['d3d12', false]
+  ]) {
+    const report = technicalFixture();
+    const stream = report.streams[0];
+    stream.video.pixelFormat = pixelFormat;
+    stream.codec.profileId = 110;
+    report.streams.unshift({...coverStream, codec: {name: 'h264', profileId: 110}, video: {pixelFormat: 'yuv444p'}});
+    const h = await inspected(report);
+    assert.equal(/high bit depth/i.test(h.get('doctorIssues').innerHTML), warn, pixelFormat);
+    assert.doesNotMatch(h.get('doctorIssues').innerHTML, /pixel format is unknown/);
+    assert.ok((await downloadSummary(h)).text.includes('Pixel format: ' + pixelFormat + '\n'));
+  }
+});
+
+test('Audio uses the reported sample format, then a positive raw or coded depth', async () => {
+  for (const [sampleFormat, bitsPerRawSample, bitsPerCodedSample, expected] of [
+    ['s32', 24, 32, 's32'], [null, 24, 32, '24 bit'], [' ', -1, 16, '16 bit'], [null, 0, 0, '—']
+  ]) {
+    const report = sample();
+    const audio = report.streams[0];
+    audio.codec = {name: 'aac', tag: 'mp4a', tagHex: '0x6134706d'};
+    Object.assign(audio.audio, {sampleFormat, bitsPerRawSample, bitsPerCodedSample});
+    const h = await inspected(report);
+    assert.ok(h.get('audioList').innerHTML.includes('Sample format</span><strong class="mono">' + expected + '</strong>'));
+    assert.match(h.get('audioList').innerHTML, />mp4a</);
+    assert.ok((await downloadSummary(h)).text.includes('Sample format: ' + expected + '\n'));
+    assert.doesNotMatch(h.get('overviewGrid').innerHTML, />(?:-1|0) bit</);
+  }
+});
+
 test('Summary action is a disabled native button in Basic information with localized copy', () => {
   const section = source.match(/<section[^>]+id="overviewSection"[\s\S]*?<\/section>/)[0];
   assert.match(section, /<button[^>]+id="saveSummaryButton"[^>]+type="button"[^>]*disabled/);
@@ -339,8 +434,16 @@ for (const [name, expected] of [['架空.clip.MP4','架空.clip-inspection-summa
 }
 
 test('Summary text flattens technical strings without changing JSON', async () => {
-  const report=sample();report.streams[0].audio.channelLayout='custom\nlayout\u0000value';
+  const report=technicalFixture();
+  report.streams[0].codec.profile='High\n10';
+  report.streams[0].video.pixelFormat='yuv420p\nvalue';
+  report.streams[1].audio.channelLayout='custom\nlayout\u0000value';
+  report.streams[1].audio.channelLayoutInferred=false;
+  report.streams[1].audio.sampleFormat='s16\rvalue';
   const h=await inspected(report),result=await downloadSummary(h);
+  assert.match(result.text,/Profile: High 10\n/);
+  assert.match(result.text,/Pixel format: yuv420p value\n/);
+  assert.match(result.text,/Sample format: s16 value\n/);
   assert.match(result.text,/Channel layout: custom layout value\n/);
   assert.equal(h.app.state.reportText,JSON.stringify(report,null,2));
 });

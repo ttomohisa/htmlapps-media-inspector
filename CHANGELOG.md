@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Show known H.264 and HEVC profiles from their IDs in Overview, Tracks and the technical summary. Keep the “SDR or unknown” classification visible in both views.
+- Media Doctor checks the profile when the pixel format is missing and avoids flagging 8-bit NV12.
+- Show audio bit depth in Tracks and the technical summary when the sample format is unavailable. Display numeric WAV codec tags in hexadecimal. The original JSON report stays unchanged.
+- Localize dialog close buttons and mobile navigation. Show the output filename on a separate line when confirming metadata removal.
+
 ## 1.1.2 - 2026-12-27
 
 - Hidden media used for processing is skipped by screen readers.
@@ -7,14 +14,9 @@
 ## 1.1.1 - 2026-12-26
 
 - Improve the contrast of inactive navigation labels on small screens.
-
-## Unreleased
-
-- Place the version and app license in the desktop footer. Make version details, source and the license available offline in Help on phones and desktops.
+- Move the version, app license and repository link to the desktop footer. Make version details, source and the license available offline in the About this app section of Help on phones and desktops.
 - Add a version-only copy action with a manual fallback when clipboard access is denied.
 - Embed the license texts and notices from the pinned FFmpeg distribution alongside the existing source information.
-
-- Move the version out of the header. Add a collapsible About this app section in Help and show the version, MIT license label and repository link in the desktop footer.
 - Shorten Help to the main steps and precautions in Japanese and English.
 
 ## 1.1.0

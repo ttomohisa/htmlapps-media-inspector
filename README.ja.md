@@ -99,11 +99,13 @@ JSONのコピーには、クリック時点の解析結果を使います。コ�
 | --- | --- |
 | **概要** | コンテナ、サイズ、長さ、総ビットレート、開始時刻、ストリーム数、チャプター数。検出時のプローブスコアは「詳細・出力」のJSONで確認できます。 |
 | **Video** | Codec、FourCC、profile、level、bitrate、解像度、FPS、pixel format、SAR、走査方式、rotation、色 / HDR情報 |
-| **Audio** | Codec、profile、bitrate、sample rate、channels、channel layout、sample format、duration |
+| **Audio** | Codec、profile、bitrate、sample rate、channels、channel layout、sample format、ビット深度、duration |
 | **字幕・その他** | Subtitle、data、attachmentなどのstream情報とmetadata |
 | **詳細** | ファイルmetadata、chapters、解析JSON、FFmpeg / runner / dependency情報 |
 
-すべてのファイルにすべての情報が入っているわけではありません。元ファイルに記録されていない情報は、原則として無理に推定せず「不明」として扱います。例外として2ch音声のchannel layout補完については「制限事項」で説明しています。
+ファイルに記録されていても、フレームをデコードせずに読み取れる情報には限りがあります。ピクセル形式や色情報などを取得できない場合は「—」と表示します。HDR欄の「SDR または不明」には、SDRの映像と、情報が足りずHDRかどうかを判定できない映像の両方が含まれます。
+
+H.264 / HEVCのプロファイル名が空でも、既知のIDがあれば「概要」「トラック」と技術情報の要約に名前を表示します。音声のサンプル形式が不明な場合は、「概要」で確認できるビット深度を「トラック」と要約にも表示します。解析JSONの値は変わりません。音声のチャンネル配置の推定については「制限事項」をご覧ください。
 
 
 ## メタデータを削除して保存
@@ -136,6 +138,7 @@ Media Doctorの結果は**参考情報**であり、すべての環境に共通�
 たとえば、次のような注意点を整理します。
 
 - HEVC / H.265はブラウザーやOSの組み合わせによって利用できない場合がある
+- 高ビット深度や4:2:2 / 4:4:4の映像は、端末によってはハードウェアで再生できない。ピクセル形式が不明でも、H.264 High 10やHEVC Main 10などのプロファイルが分かれば注意を促す
 - AV1はブラウザーのバージョンやハードウェアによって対応状況が変わる
 - HDR再生にはブラウザー、OS、GPU、ディスプレイ、transfer functionなど複数条件が関係する
 - rotation metadataがあると、ファイル内の解像度と実際の表示方向が異なる場合がある

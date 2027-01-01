@@ -96,11 +96,13 @@ Copy JSON uses the report selected when you click it. If the report changes whil
 | --- | --- |
 | **Overview** | Container, file size, duration, total bitrate, start time, stream and chapter counts. The full JSON in Details includes the probe score when reported. |
 | **Video** | Codec, FourCC, profile, level, bitrate, dimensions, FPS, pixel format, SAR, field order, rotation, color/HDR information |
-| **Audio** | Codec, profile, bitrate, sample rate, channels, channel layout, sample format, duration |
+| **Audio** | Codec, profile, bitrate, sample rate, channels, channel layout, sample format, bit depth, duration |
 | **Subtitles & other** | Subtitle, data, attachment, and other stream types plus stream metadata |
 | **Details** | File metadata, chapters, raw inspection JSON, FFmpeg / runner / dependency information |
 
-Not every file contains every field. Missing information is shown as unavailable rather than guessed, except for the explicitly marked two-channel layout fallback described under Limitations.
+Some details depend on the file and what the inspector can read without decoding frames. A dash (—) means the value is unavailable. “SDR or unknown” means the inspector cannot distinguish SDR from missing HDR information.
+
+When a profile name is missing, Overview, Tracks and the technical summary can show a known H.264 or HEVC profile from its ID. If the audio sample format is missing, Tracks and the summary show the bit depth from Overview when available. These labels leave the JSON report unchanged. See Limitations for inferred audio layouts.
 
 
 ## Remove metadata & save
@@ -133,6 +135,7 @@ The result is a hint, not a universal compatibility guarantee. Playback can stil
 Typical guidance includes cases such as:
 
 - HEVC / H.265 may not be available in every browser or OS combination
+- High bit depth or 4:2:2 / 4:4:4 color sampling can limit hardware playback. If the pixel format is missing, profiles such as H.264 High 10 and HEVC Main 10 can prompt the same check.
 - AV1 support can vary by browser version and hardware
 - HDR playback depends on the browser, OS, GPU, display, and transfer-function support
 - Rotation metadata can make coded dimensions differ from presentation orientation
